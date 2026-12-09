@@ -617,7 +617,7 @@ export default function Gallery() {
 
             <p className="text-[12px] leading-relaxed text-[#999999]">
 
-              Cash and PayID also accepted.
+              Cash and Eftpos also accepted.
 
             </p>
 
