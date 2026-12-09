@@ -1,857 +1,687 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 /* =========================================================
-   SNBLENDZ GALLERY — 16 PHOTOGRAPHS
+   SNBLENDZ - SERVICES MENU
 ========================================================= */
 
-const photos = [
+const BOOKING_URL = "https://snblendz.setmore.com/";
+
+/* =========================================================
+   SERVICE DATA
+========================================================= */
+
+const services = [
   {
-    id: "fade1",
-    src: "/images/gallery/fade1.png",
-    title: "Low Fade Texture",
-    category: "fades",
+    id: "kids",
+    name: "Kids Cut",
+    description: "A fresh, clean cut for the younger generation.",
+    duration: 35,
+    price: 45,
+    image: "/images/gallery/textured1.png",
   },
   {
-    id: "burst1",
-    src: "/images/gallery/burst1.png",
-    title: "Burst Fade",
-    category: "bursts",
+    id: "highschool",
+    name: "High School",
+    description: "Modern cuts tailored to your personal style.",
+    duration: 40,
+    price: 50,
+    image: "/images/gallery/textured2.png",
   },
   {
-    id: "design1",
-    src: "/images/gallery/design1.png",
-    title: "Hair Design",
-    category: "designs",
+    id: "standard",
+    name: "Standard Cut",
+    description: "Precision cutting, finished and styled.",
+    duration: 30,
+    price: 50,
+    image: "/images/gallery/textured3.png",
   },
   {
-    id: "textured1",
-    src: "/images/gallery/textured1.png",
-    title: "Textured Cut",
-    category: "textured",
+    id: "standard-fade",
+    name: "Standard Fade (0.5)",
+    description: "A seamless blend with a clean, sharp finish.",
+    duration: 35,
+    price: 55,
+    image: "/images/gallery/fade1.png",
   },
   {
-    id: "fade2",
-    src: "/images/gallery/fade2.png",
-    title: "Precision Fade",
-    category: "fades",
+    id: "skinfade",
+    name: "Zero & Skinfade",
+    description: "Blurry fades with attention to every detail.",
+    duration: 40,
+    price: 60,
+    image: "/images/gallery/fade2.png",
   },
   {
-    id: "burst2",
-    src: "/images/gallery/burst2.png",
-    title: "Burst Fade 02",
-    category: "bursts",
+    id: "beard",
+    name: "Beard & Trim Line Up",
+    description: "Sharp lines and refined beard shaping.",
+    duration: 15,
+    price: 40,
+    image: null,
   },
   {
-    id: "design2",
-    src: "/images/gallery/design2.png",
-    title: "Hair Design 02",
-    category: "designs",
-  },
-  {
-    id: "textured2",
-    src: "/images/gallery/textured2.png",
-    title: "Textured Cut 02",
-    category: "textured",
-  },
-  {
-    id: "fade3",
-    src: "/images/gallery/fade3.png",
-    title: "Fade 03",
-    category: "fades",
-  },
-  {
-    id: "burst3",
-    src: "/images/gallery/burst3.png",
-    title: "Burst Fade 03",
-    category: "bursts",
-  },
-  {
-    id: "design3",
-    src: "/images/gallery/design3.png",
-    title: "Hair Design 03",
-    category: "designs",
-  },
-  {
-    id: "textured3",
-    src: "/images/gallery/textured3.png",
-    title: "Textured Cut 03",
-    category: "textured",
-  },
-  {
-    id: "fade4",
-    src: "/images/gallery/fade4.png",
-    title: "Fade 04",
-    category: "fades",
-  },
-  {
-    id: "burst4",
-    src: "/images/gallery/burst4.png",
-    title: "Burst Fade 04",
-    category: "bursts",
-  },
-  {
-    id: "design4",
-    src: "/images/gallery/design4.png",
-    title: "Hair Design 04",
-    category: "designs",
-  },
-  {
-    id: "textured4",
-    src: "/images/gallery/textured4.png",
-    title: "Textured Cut 04",
-    category: "textured",
+    id: "hair-beard",
+    name: "Hair & Beard",
+    description: "The complete grooming experience.",
+    duration: 50,
+    price: 70,
+    image: null,
   },
 ];
 
-const filters = [
-  { id: "all", label: "All" },
-  { id: "fades", label: "Fades" },
-  { id: "bursts", label: "Burst Fades" },
-  { id: "designs", label: "Designs" },
-  { id: "textured", label: "Textured" },
-];
-
 /* =========================================================
-   PHOTO CARD
+   DESKTOP GRID CONFIGURATION
 ========================================================= */
 
-function GalleryCard({
-  photo,
-  featured = false,
-  showExpand = false,
-  onOpen,
-}) {
+const desktopGrid =
+  "grid-cols-[36px_minmax(0,1fr)_170px_106px_86px_18px] xl:grid-cols-[46px_minmax(0,1fr)_220px_120px_96px_20px]";
+
+/* =========================================================
+   DESKTOP SERVICE ROW
+========================================================= */
+
+function DesktopServiceRow({ service, index }) {
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-label={`View ${photo.title}`}
-      style={{ touchAction: "manipulation" }}
-      className={`
-        group relative block min-w-0 w-full
-        cursor-pointer overflow-hidden
-        rounded-[15px]
-        border border-white/[0.18]
-        bg-[#161616]
-        text-left
-        outline-none
-        transition-colors duration-300
-        hover:border-white/50
-        focus-visible:ring-2
-        focus-visible:ring-white
-        lg:rounded-[20px]
-        ${
-          featured
-            ? "col-span-2 aspect-[2.45/1] lg:row-span-2 lg:aspect-auto"
-            : "col-span-1 aspect-[1.55/1] lg:aspect-auto"
-        }
-      `}
-    >
-      <Image
-        src={photo.src}
-        alt={`Haircut by SNBLENDZ — ${photo.title}`}
-        fill
-        sizes={
-          featured
-            ? "(max-width: 1023px) 92vw, 48vw"
-            : "(max-width: 1023px) 46vw, 25vw"
-        }
-        className="
-          pointer-events-none
-          object-cover object-center
-          brightness-[0.80]
-          saturate-[0.78]
-          contrast-[1.06]
-          transition-transform duration-700
-          group-hover:scale-[1.045]
-        "
-      />
+    <li className="group relative list-none border-b border-white/[0.13] hover:z-30 focus-within:z-30">
 
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute inset-0
-          bg-gradient-to-t
-          from-black/60
-          via-black/[0.04]
-          to-black/10
-        "
-      />
+      <a
+        href={BOOKING_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Book ${service.name}, $${service.price}, ${service.duration} minutes`}
+        className="relative isolate block w-full outline-none focus-visible:ring-1 focus-visible:ring-white"
+      >
 
-      {featured && (
+        {/* DESKTOP HOVER GRADIENT */}
+
         <div
-          className="
-            pointer-events-none
-            absolute inset-x-0 bottom-0
-            flex items-end justify-between
-            gap-3 px-4 pb-4
-            min-[390px]:px-5
-            min-[390px]:pb-5
-            lg:px-8 lg:pb-8
-          "
-        >
-          <div className="flex min-w-0 items-center gap-3">
-            <span
-              className="
-                text-[9px] font-semibold uppercase
-                tracking-[0.17em] text-white
-                lg:text-[12px]
-              "
-            >
-              {photo.title}
-            </span>
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none"
+          style={{
+            background: `
+              linear-gradient(
+                100deg,
+                rgba(255,255,255,0.105) 0%,
+                rgba(255,255,255,0.055) 35%,
+                rgba(255,255,255,0.025) 70%,
+                transparent 100%
+              )
+            `,
+          }}
+        />
 
-            <span className="h-px w-6 bg-white/70" />
+        {/* SILVER ACCENT */}
+
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-[2px] origin-center scale-y-0 bg-white/70 transition-transform duration-300 group-hover:scale-y-100 group-focus-within:scale-y-100 motion-reduce:transition-none"
+        />
+
+        {/* SERVICE ROW */}
+
+        <div
+          className={`grid min-h-[100px] items-center gap-4 px-3 xl:min-h-[108px] xl:gap-5 ${desktopGrid}`}
+        >
+
+          {/* SERVICE NUMBER */}
+
+          <span className="text-[12px] font-medium tabular-nums tracking-[0.08em] text-[#888888] transition-colors duration-300 group-hover:text-white">
+
+            {String(index + 1).padStart(2, "0")}
+
+          </span>
+
+          {/* SERVICE INFORMATION */}
+
+          <div className="min-w-0 py-5 transition-transform duration-300 group-hover:translate-x-1 group-focus-within:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none">
+
+            <h3
+              className="text-[clamp(22px,2.2vw,36px)] font-medium leading-[1.15] tracking-[-0.045em]"
+              style={{ color: "#eeeeee" }}
+            >
+              {service.name}
+            </h3>
+
+            <p className="mt-2 text-[13px] font-normal leading-relaxed text-[#999999] transition-colors duration-300 group-hover:text-[#cccccc] xl:text-[14px]">
+
+              {service.description}
+
+            </p>
+
           </div>
 
-          <span
-            className="
-              flex h-7 w-7 shrink-0
-              items-center justify-center
-              rounded-[6px]
-              border border-white/35
-              bg-black/35
-              text-[16px] text-white
-              lg:h-9 lg:w-9
-            "
+          {/* =============================================
+              FLOATING HAIRCUT PHOTOGRAPH
+          ============================================== */}
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none relative h-full w-full"
           >
-            ↗
-          </span>
-        </div>
-      )}
 
-      {!featured && showExpand && (
-        <span
-          className="
-            pointer-events-none
-            absolute bottom-2.5 right-2.5
-            flex h-7 w-7
-            items-center justify-center
-            rounded-[6px]
-            border border-white/25
-            bg-black/40
-            text-[16px] text-white
-            lg:h-9 lg:w-9
-          "
-        >
-          ↗
-        </span>
-      )}
+            {service.image && (
 
-      {!featured && (
-        <div
-          className="
-            pointer-events-none
-            absolute inset-x-0 bottom-0
-            hidden items-center
-            bg-gradient-to-t
-            from-black/70 to-transparent
-            px-4 pb-4 pt-10
-            opacity-0
-            transition-opacity duration-300
-            group-hover:opacity-100
-            lg:flex
-          "
-        >
-          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
-            {photo.title}
-          </span>
+              <div className="absolute left-1/2 top-1/2 z-40 aspect-[4/5] w-[145px] -translate-x-1/2 -translate-y-[44%] scale-95 overflow-hidden rounded-[7px] border border-white/[0.16] bg-[#151515] opacity-0 shadow-[0_20px_65px_rgba(0,0,0,0.65)] transition-all duration-300 ease-out group-hover:-translate-y-1/2 group-hover:scale-100 group-hover:-rotate-2 group-hover:opacity-100 group-focus-within:-translate-y-1/2 group-focus-within:scale-100 group-focus-within:opacity-100 motion-reduce:transition-none xl:w-[178px]">
+
+                <Image
+                  src={service.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1280px) 178px, 145px"
+                  className="object-cover object-center"
+                  style={{
+                    filter: "brightness(0.98) saturate(0.90)",
+                  }}
+                />
+
+                {/* PHOTOGRAPH GRADIENT */}
+
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background: `
+                      linear-gradient(
+                        to top,
+                        rgba(0,0,0,0.70),
+                        transparent 45%
+                      )
+                    `,
+                  }}
+                />
+
+                {/* IMAGE BRANDING */}
+
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+
+                  <span className="text-[8px] font-medium uppercase tracking-[0.20em] text-white">
+
+                    SNBLENDZ
+
+                  </span>
+
+                  <ArrowUpRight
+                    size={13}
+                    strokeWidth={1.5}
+                    className="text-white"
+                  />
+
+                </div>
+
+              </div>
+
+            )}
+
+          </div>
+
+          {/* DURATION */}
+
+          <div className="flex items-center justify-end">
+
+            <span className="inline-flex min-w-[90px] items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.025] px-3 py-2 text-[10px] font-medium uppercase tracking-[0.16em] text-[#aaaaaa] transition-colors duration-300 group-hover:border-white/30 group-hover:bg-white/[0.06] group-hover:text-white">
+
+              {service.duration} MIN
+
+            </span>
+
+          </div>
+
+          {/* PRICE */}
+
+          <div className="flex items-center justify-end">
+
+            <span className="whitespace-nowrap text-[clamp(29px,2.8vw,44px)] font-light leading-none tracking-[-0.055em] text-[#dddddd] tabular-nums transition-colors duration-300 group-hover:text-white">
+
+              ${service.price}
+
+            </span>
+
+          </div>
+
+          {/* BOOKING ARROW */}
+
+          <div className="flex items-center justify-end">
+
+            <ArrowUpRight
+              size={17}
+              strokeWidth={1.5}
+              className="-translate-x-1 translate-y-1 text-white/80 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none"
+            />
+
+          </div>
+
         </div>
-      )}
-    </button>
+
+      </a>
+
+    </li>
   );
 }
 
 /* =========================================================
-   MAIN GALLERY
+   MOBILE SERVICE ITEM
+
+   Minimal two-column editorial menu.
+   No cards, numbers, badges or vertical dividers.
+========================================================= */
+
+function MobileServiceItem({ service, index }) {
+  const isLast = index === services.length - 1;
+
+  return (
+    <li
+      className={
+        isLast
+          ? "relative col-span-2 min-w-0 list-none border-b border-white/[0.16]"
+          : "relative min-w-0 list-none border-b border-white/[0.16]"
+      }
+    >
+
+      <a
+        href={BOOKING_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Book ${service.name}, $${service.price}, ${service.duration} minutes`}
+        className="block h-full outline-none transition-colors duration-200 active:bg-white/[0.05] focus-visible:ring-1 focus-visible:ring-white motion-reduce:transition-none"
+        style={{
+          touchAction: "manipulation",
+        }}
+      >
+
+        <div
+          className={
+            isLast
+              ? "flex min-h-[82px] items-center justify-between gap-4 py-5"
+              : "flex h-full min-h-[96px] flex-col justify-between gap-3 py-5 pr-1"
+          }
+        >
+
+          {/* SERVICE NAME */}
+
+          <div className="min-w-0">
+
+            <h3
+              className="text-[15px] font-medium leading-[1.35] tracking-[-0.025em] min-[390px]:text-[17px] sm:text-[20px]"
+              style={{ color: "#eeeeee" }}
+            >
+
+              {service.name}
+
+            </h3>
+
+            {isLast && (
+
+              <p className="mt-1.5 text-[12px] leading-relaxed text-[#aaaaaa]">
+
+                {service.duration} min
+
+              </p>
+
+            )}
+
+          </div>
+
+          {/* PRICE AND DURATION */}
+
+          <div className="flex shrink-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+
+            <span
+              className="text-[29px] font-light leading-none tracking-[-0.045em] tabular-nums min-[390px]:text-[32px] sm:text-[36px]"
+              style={{ color: "#eeeeee" }}
+            >
+
+              ${service.price}
+
+            </span>
+
+            {!isLast && (
+
+              <span className="whitespace-nowrap text-[11px] font-normal text-[#aaaaaa] min-[390px]:text-[12px]">
+
+                / {service.duration} min
+
+              </span>
+
+            )}
+
+          </div>
+
+        </div>
+
+      </a>
+
+    </li>
+  );
+}
+
+/* =========================================================
+   MAIN SERVICE SECTION
 ========================================================= */
 
 export default function Gallery() {
-  const [activeFilter, setActiveFilter] = useState("all");
-  const [selectedIndex, setSelectedIndex] = useState(null);
-
-  const touchStartX = useRef(null);
-  const closeButtonRef = useRef(null);
-  const previousFocusRef = useRef(null);
-
-  const filteredPhotos =
-    activeFilter === "all"
-      ? photos
-      : photos.filter(
-          (photo) => photo.category === activeFilter
-        );
-
-  const visiblePhotos =
-    activeFilter === "all"
-      ? filteredPhotos.slice(0, 5)
-      : filteredPhotos;
-
-  const featuredLayout = activeFilter === "all";
-
-  const activePhoto =
-    selectedIndex === null
-      ? null
-      : filteredPhotos[selectedIndex];
-
-  const viewerOpen = selectedIndex !== null;
-
-  /* =========================================================
-     FILTER — MOUSE, TOUCH AND KEYBOARD
-  ========================================================= */
-
-  function changeFilter(filterId) {
-    if (filterId === activeFilter) return;
-
-    setActiveFilter(filterId);
-    setSelectedIndex(null);
-  }
-
-  /* =========================================================
-     PHOTO VIEWER
-  ========================================================= */
-
-  function openPhoto(photo) {
-    const index = filteredPhotos.findIndex(
-      (item) => item.id === photo.id
-    );
-
-    if (index < 0) return;
-
-    previousFocusRef.current = document.activeElement;
-    setSelectedIndex(index);
-  }
-
-  function closeViewer() {
-    setSelectedIndex(null);
-
-    requestAnimationFrame(() => {
-      previousFocusRef.current?.focus?.();
-    });
-  }
-
-  function nextPhoto() {
-    setSelectedIndex((current) =>
-      current === null
-        ? 0
-        : (current + 1) % filteredPhotos.length
-    );
-  }
-
-  function previousPhoto() {
-    setSelectedIndex((current) =>
-      current === null
-        ? 0
-        : (
-            current - 1 + filteredPhotos.length
-          ) % filteredPhotos.length
-    );
-  }
-
-  /* KEYBOARD + SCROLL LOCK */
-
-  useEffect(() => {
-    if (!viewerOpen) return;
-
-    const originalOverflow = document.body.style.overflow;
-
-    document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
-
-    function handleKeyDown(event) {
-      if (event.key === "Escape") {
-        setSelectedIndex(null);
-      }
-
-      if (event.key === "ArrowRight") {
-        setSelectedIndex((current) =>
-          (current + 1) % filteredPhotos.length
-        );
-      }
-
-      if (event.key === "ArrowLeft") {
-        setSelectedIndex((current) =>
-          (current - 1 + filteredPhotos.length) %
-          filteredPhotos.length
-        );
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [viewerOpen, filteredPhotos.length]);
-
-  /* IPHONE SWIPING */
-
-  function handleTouchStart(event) {
-    touchStartX.current = event.touches[0].clientX;
-  }
-
-  function handleTouchEnd(event) {
-    if (touchStartX.current === null) return;
-
-    const difference =
-      touchStartX.current -
-      event.changedTouches[0].clientX;
-
-    if (Math.abs(difference) > 50) {
-      if (difference > 0) {
-        nextPhoto();
-      } else {
-        previousPhoto();
-      }
-    }
-
-    touchStartX.current = null;
-  }
-
   return (
-    <>
-      <section
-        aria-labelledby="gallery-heading"
-        className="
-          relative isolate
-          w-full overflow-hidden
-          bg-[#080808] text-white
-        "
-      >
-        {/* =====================================================
-            BACKGROUND — CANNOT INTERCEPT TOUCHES
-        ====================================================== */}
+    <section
+      id="service-menu"
+      aria-labelledby="service-menu-heading"
+      className="relative isolate w-full overflow-hidden bg-[#080808] text-white scroll-mt-20"
+    >
 
-        <div
-          aria-hidden="true"
-          className="
-            pointer-events-none
-            absolute inset-0
-            z-0
-          "
-          style={{
-            background: `
-              radial-gradient(
-                ellipse 88% 42% at 95% 9%,
-                rgba(155,155,155,0.30) 0%,
-                rgba(90,90,90,0.18) 28%,
-                rgba(40,40,40,0.07) 56%,
-                transparent 82%
-              ),
-              radial-gradient(
-                ellipse 75% 40% at 78% 50%,
-                rgba(85,85,85,0.12) 0%,
-                transparent 78%
-              ),
-              radial-gradient(
-                ellipse 100% 25% at 50% 98%,
-                rgba(105,105,105,0.12) 0%,
-                transparent 78%
-              ),
-              linear-gradient(
-                180deg,
-                #080808 0%,
-                #111111 22%,
-                #171717 46%,
-                #101010 72%,
-                #080808 100%
-              )
-            `,
-          }}
-        />
+      {/* EXISTING GALLERY NAVIGATION ANCHOR */}
 
-        <div
-          aria-hidden="true"
-          className="
-            pointer-events-none
-            absolute -right-28 top-[-100px]
-            z-0
-            h-[380px] w-[380px]
-            rounded-full
-            bg-white/[0.06]
-            blur-[110px]
-            lg:h-[600px]
-            lg:w-[600px]
-            lg:blur-[160px]
-          "
-        />
+      <span
+        id="gallery"
+        aria-hidden="true"
+        className="absolute left-0 top-0 scroll-mt-20"
+      />
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0"
-          style={{
-            background: `
-              radial-gradient(
-                ellipse at center,
-                transparent 55%,
-                rgba(0,0,0,0.10) 78%,
-                rgba(0,0,0,0.30) 100%
-              )
-            `,
-          }}
-        />
+      {/* =====================================================
+          MOBILE BACKGROUND
 
-        {/* =====================================================
-            MAIN CONTENT
-        ====================================================== */}
+          Soft cinematic charcoal gradient.
+          Seamless black section boundaries.
+      ====================================================== */}
 
-        <div
-          className="
-            relative z-10
-            mx-auto w-full
-            max-w-[1480px]
-            px-[clamp(16px,4.5vw,24px)]
-            pb-12 pt-9
-            sm:px-8 sm:pb-20 sm:pt-16
-            lg:px-16 lg:pb-28 lg:pt-28
-            xl:px-20
-          "
-        >
-          {/* HEADING */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 lg:hidden"
+        style={{
+          background: `
+            linear-gradient(
+              180deg,
+              #080808 0%,
+              rgba(8,8,8,0) 14%,
+              rgba(8,8,8,0) 78%,
+              #080808 100%
+            ),
 
-          <div
-            className="
-              lg:grid
-              lg:grid-cols-[1.15fr_0.85fr]
-              lg:items-end lg:gap-16
-            "
-          >
-            <div>
-              <div className="flex items-center gap-4">
-                <span className="h-px w-9 bg-white/65" />
+            radial-gradient(
+              ellipse 115% 55% at 100% 12%,
+              #232323 0%,
+              #151515 32%,
+              #0c0c0c 65%,
+              #080808 90%
+            )
+          `,
+        }}
+      />
 
-                <p className="text-[10px] font-semibold uppercase tracking-[0.30em] text-white/75 lg:text-[11px]">
-                  Gallery
-                </p>
-              </div>
+      {/* =====================================================
+          DESKTOP BACKGROUND
+      ====================================================== */}
 
-              <h2
-                id="gallery-heading"
-                className="
-                  mt-5
-                  text-[clamp(35px,10.5vw,52px)]
-                  font-semibold
-                  leading-[0.97]
-                  tracking-[-0.06em]
-                  text-white
-                  lg:mt-8
-                  lg:text-[clamp(64px,5.8vw,92px)]
-                "
-              >
-                <span className="block">
-                  A selection of
-                </span>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 hidden lg:block"
+        style={{
+          background: `
+            linear-gradient(
+              180deg,
+              #080808 0%,
+              rgba(8,8,8,0) 12%,
+              rgba(8,8,8,0) 85%,
+              #080808 100%
+            ),
 
-                <span className="block text-white/50">
-                  recent cuts.
-                </span>
-              </h2>
-            </div>
+            radial-gradient(
+              ellipse 65% 35% at 92% 5%,
+              rgba(110,110,110,0.12) 0%,
+              rgba(45,45,45,0.045) 45%,
+              transparent 85%
+            ),
 
-            <div
-              className="
-                mt-5 max-w-[460px]
-                border-l border-white/40
-                pl-4
-                lg:mb-2 lg:mt-0 lg:pl-7
-              "
-            >
-              <p
-                className="
-                  text-[13px]
-                  font-light leading-[1.75]
-                  text-white/80
-                  min-[390px]:text-[14px]
-                  lg:text-[18px]
-                "
-              >
-                A look at some of my recent work —
-                from clean fades to textured styles,
-                each cut is tailored to the individual.
-              </p>
-            </div>
-          </div>
+            linear-gradient(
+              135deg,
+              transparent 25%,
+              rgba(65,65,65,0.035) 45%,
+              rgba(100,100,100,0.055) 57%,
+              transparent 78%
+            ),
 
-          {/* =================================================
-              IPHONE FILTER BAR — TOUCH FIX
-          ================================================== */}
+            #080808
+          `,
+        }}
+      />
 
-          <div
-            role="group"
-            aria-label="Filter haircut gallery"
-            className="
-              relative z-30
-              mt-6
-              flex w-full
-              items-center
-              justify-between
-              gap-1
-              pointer-events-auto
-              lg:mt-11
-              lg:w-auto
-              lg:justify-start
-              lg:gap-5
-            "
-            style={{
-              touchAction: "manipulation",
-            }}
-          >
-            {filters.map((filter) => {
-              const selected = activeFilter === filter.id;
+      {/* =====================================================
+          MAIN CONTENT
+      ====================================================== */}
 
-              return (
-                <button
-                  key={filter.id}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => changeFilter(filter.id)}
-                  onPointerUp={(event) => {
-                    // Additional iPhone touch support.
-                    // onClick remains for mouse and keyboard.
-                    if (event.pointerType === "touch") {
-                      changeFilter(filter.id);
-                    }
-                  }}
-                  style={{
-                    touchAction: "manipulation",
-                    WebkitTapHighlightColor: "transparent",
-                  }}
-                  className="
-                    group relative z-30
-                    flex min-h-[44px]
-                    min-w-0 shrink-0
-                    cursor-pointer
-                    items-center justify-center
-                    rounded-[8px]
-                    p-0
-                    pointer-events-auto
-                    select-none
-                    outline-none
-                    focus-visible:ring-2
-                    focus-visible:ring-white
-                  "
-                >
-                  <span
-                    className={`
-                      pointer-events-none
-                      flex h-[31px]
-                      items-center justify-center
-                      whitespace-nowrap
-                      rounded-[7px]
-                      px-1.5
-                      text-[clamp(8px,2.15vw,10px)]
-                      font-semibold
-                      uppercase
-                      tracking-[0.07em]
-                      transition-all duration-300
-                      lg:h-[35px]
-                      lg:px-4
-                      lg:text-[11px]
-                      lg:tracking-[0.16em]
-                      ${
-                        selected
-                          ? "bg-white px-2.5 text-[#080808]"
-                          : "text-white/60 group-hover:text-white"
-                      }
-                    `}
-                  >
-                    {filter.id === "bursts" ? (
-                      <>
-                        <span className="min-[380px]:hidden">
-                          Burst
-                        </span>
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-8 pt-10 min-[390px]:px-6 sm:px-8 sm:pt-12 lg:px-[clamp(48px,6vw,100px)] lg:pb-8 lg:pt-14 xl:pt-16">
 
-                        <span className="hidden min-[380px]:inline">
-                          Burst Fades
-                        </span>
-                      </>
-                    ) : (
-                      filter.label
-                    )}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+        {/* SECTION LABEL */}
 
-          {/* =================================================
-              FILTERED GALLERY IMAGES
-          ================================================== */}
+        <div className="flex items-center justify-between gap-3">
 
-          <div
-            key={activeFilter}
-            className={`
-              relative z-10
-              mt-4
-              grid grid-cols-2
-              gap-[9px]
-              lg:mt-8 lg:gap-4
-              ${
-                featuredLayout
-                  ? "lg:h-[520px] lg:grid-cols-4 lg:grid-rows-2"
-                  : "lg:grid-cols-4 lg:auto-rows-[250px]"
-              }
-            `}
-          >
-            {visiblePhotos.map((photo, index) => (
-              <GalleryCard
-                key={photo.id}
-                photo={photo}
-                featured={featuredLayout && index === 0}
-                showExpand={
-                  index === visiblePhotos.length - 1
-                }
-                onOpen={() => openPhoto(photo)}
-              />
-            ))}
-          </div>
-        </div>
+          <div className="flex items-center gap-3 lg:gap-4">
 
-        {/* BOTTOM GRADIENT */}
-        <div
-          aria-hidden="true"
-          className="
-            pointer-events-none
-            absolute inset-x-0 bottom-0
-            z-0 h-16
-            bg-gradient-to-t
-            from-[#080808]
-            to-transparent
-          "
-        />
-      </section>
+            <span className="h-px w-6 bg-white/45 lg:w-10" />
 
-      {/* =========================================================
-          FULLSCREEN PHOTO VIEWER
-      ========================================================== */}
+            <p className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.24em] text-[#bbbbbb] lg:text-[11px] lg:tracking-[0.30em]">
 
-      {activePhoto &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Viewing ${activePhoto.title}`}
-            className="
-              fixed inset-0 z-[10000]
-              flex flex-col
-              bg-black/[0.98]
-              text-white
-            "
-          >
-            {/* VIEWER HEADER */}
-
-            <div
-              className="
-                flex items-center justify-between
-                gap-4
-                border-b border-white/10
-                px-5 pb-4
-                pt-[max(18px,env(safe-area-inset-top))]
-                sm:px-8
-              "
-            >
-              <div>
-                <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-white/50">
-                  SNBLENDZ GALLERY
-                </p>
-
-                <p className="mt-1 text-[16px] font-medium">
-                  {activePhoto.title}
-                </p>
-              </div>
-
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={closeViewer}
-                aria-label="Close photo viewer"
-                className="
-                  flex h-10 w-10
-                  shrink-0
-                  items-center justify-center
-                  rounded-full
-                  border border-white/25
-                  text-[23px] text-white
-                  hover:bg-white/10
-                "
-              >
-                ×
-              </button>
-            </div>
-
-            {/* FULL IMAGE */}
-
-            <div
-              className="relative min-h-0 w-full flex-1"
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
-            >
-              <Image
-                key={activePhoto.id}
-                src={activePhoto.src}
-                alt={activePhoto.title}
-                fill
-                sizes="100vw"
-                className="object-contain p-3 sm:p-8"
-              />
-            </div>
-
-            {/* NAVIGATION */}
-
-            <div
-              className="
-                flex items-center justify-between
-                border-t border-white/10
-                px-6 pt-4
-                pb-[max(18px,env(safe-area-inset-bottom))]
-                sm:px-10
-              "
-            >
-              <button
-                type="button"
-                onClick={previousPhoto}
-                aria-label="Previous photograph"
-                className="
-                  flex h-10 w-10
-                  items-center justify-center
-                  border border-white/25
-                  text-lg text-white
-                  hover:bg-white/10
-                "
-              >
-                ←
-              </button>
-
-              <span className="text-[11px] font-medium tracking-[0.24em] text-white/65">
-                {String(selectedIndex + 1).padStart(2, "0")}
-                {" / "}
-                {String(filteredPhotos.length).padStart(2, "0")}
+              <span className="lg:hidden">
+                Services
               </span>
 
-              <button
-                type="button"
-                onClick={nextPhoto}
-                aria-label="Next photograph"
-                className="
-                  flex h-10 w-10
-                  items-center justify-center
-                  border border-white/25
-                  text-lg text-white
-                  hover:bg-white/10
-                "
-              >
-                →
-              </button>
-            </div>
-          </div>,
-          document.body
-        )}
-    </>
+              <span className="hidden lg:inline">
+                The Menu
+              </span>
+
+            </p>
+
+          </div>
+
+          {/* DESKTOP SECONDARY LABEL ONLY */}
+
+          <p className="hidden text-right text-[10px] font-medium uppercase tracking-[0.26em] text-[#999999] lg:block">
+
+            Precision in every cut
+
+          </p>
+
+        </div>
+
+        {/* =================================================
+            MAIN HEADING
+        ================================================== */}
+
+        <div className="mt-6 lg:mt-8 lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end lg:gap-12">
+
+          <h2
+            id="service-menu-heading"
+            className="text-[clamp(36px,10.5vw,58px)] font-semibold leading-[1.02] tracking-[-0.06em] lg:text-[clamp(54px,5.2vw,88px)] lg:leading-[0.98] lg:tracking-[-0.065em]"
+          >
+
+            <span
+              className="block"
+              style={{ color: "#f5f5f5" }}
+            >
+
+              Precision cuts.
+
+            </span>
+
+            <span
+              className="block"
+              style={{ color: "#999999" }}
+            >
+
+              Blurry fades.
+
+            </span>
+
+          </h2>
+
+          {/* DESKTOP DESCRIPTION ONLY */}
+
+          <div className="hidden max-w-[380px] lg:mb-1 lg:block lg:justify-self-end">
+
+            <p className="text-[15px] leading-[1.8] text-[#aaaaaa] xl:text-[16px]">
+
+              Find the right cut for your style.
+              Every service is tailored to the
+              individual, with precision and
+              attention to detail.
+
+            </p>
+
+          </div>
+
+        </div>
+
+        {/* =================================================
+            DESKTOP COLUMN HEADINGS
+        ================================================== */}
+
+        <div
+          className={`mt-9 hidden items-center gap-4 px-3 pb-3 lg:grid xl:gap-5 ${desktopGrid}`}
+        >
+
+          <span className="text-[9px] uppercase tracking-[0.18em] text-[#888888]">
+
+            No.
+
+          </span>
+
+          <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#999999]">
+
+            Services
+
+          </span>
+
+          <span />
+
+          <span className="text-right text-[10px] font-medium uppercase tracking-[0.18em] text-[#999999]">
+
+            Duration
+
+          </span>
+
+          <span className="text-right text-[10px] font-medium uppercase tracking-[0.18em] text-[#999999]">
+
+            Price
+
+          </span>
+
+          <span />
+
+        </div>
+
+        {/* =================================================
+            DESKTOP INTERACTIVE MENU
+        ================================================== */}
+
+        <ol className="relative m-0 hidden list-none border-t border-white/[0.18] p-0 lg:block">
+
+          {services.map((service, index) => (
+
+            <DesktopServiceRow
+              key={service.id}
+              service={service}
+              index={index}
+            />
+
+          ))}
+
+        </ol>
+
+        {/* =================================================
+            MOBILE MINIMAL TWO-COLUMN MENU
+        ================================================== */}
+
+        <ol className="relative m-0 mt-7 grid list-none grid-cols-2 gap-x-5 border-t border-white/[0.20] p-0 min-[390px]:gap-x-7 sm:gap-x-10 lg:hidden">
+
+          {services.map((service, index) => (
+
+            <MobileServiceItem
+              key={service.id}
+              service={service}
+              index={index}
+            />
+
+          ))}
+
+        </ol>
+
+        {/* =================================================
+            DESKTOP PAYMENT FOOTER
+        ================================================== */}
+
+        <div className="mt-6 hidden items-center justify-between gap-4 lg:flex">
+
+          <div className="flex items-center gap-3">
+
+            <span className="h-px w-5 bg-white/30" />
+
+            <p className="text-[12px] leading-relaxed text-[#999999]">
+
+              Cash and PayID also accepted.
+
+            </p>
+
+          </div>
+
+          <p className="shrink-0 text-[10px] font-medium uppercase tracking-[0.18em] text-[#999999]">
+
+            All prices in AUD
+
+          </p>
+
+        </div>
+
+        {/* =================================================
+            MOBILE PAYMENT FOOTER
+
+            No booking button.
+            No promotional banner.
+        ================================================== */}
+
+        <div className="mt-5 flex items-center justify-between gap-4 lg:hidden">
+
+          <p className="text-[11px] leading-relaxed text-[#aaaaaa]">
+
+            Cash & PayID accepted.
+
+          </p>
+
+          <p className="shrink-0 text-[10px] font-medium tracking-[0.12em] text-[#999999]">
+
+            AUD
+
+          </p>
+
+        </div>
+
+      </div>
+
+      {/* =====================================================
+          SEAMLESS TOP TRANSITION
+      ====================================================== */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-10 lg:h-20"
+        style={{
+          background:
+            "linear-gradient(to bottom, #080808, transparent)",
+        }}
+      />
+
+      {/* =====================================================
+          SEAMLESS BOTTOM TRANSITION INTO LOCATION
+      ====================================================== */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-16 lg:h-28"
+        style={{
+          background:
+            "linear-gradient(to top, #080808, transparent)",
+        }}
+      />
+
+    </section>
   );
 }
