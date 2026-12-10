@@ -10,6 +10,29 @@ const PORTRAIT_IMAGE = "/images/barber/about.png";
 const INSTAGRAM_URL = "https://www.instagram.com/snblendz/";
 
 /* =========================================================
+   COMMUNITY PHOTOS
+
+   All files live in /public/images/barber/.
+========================================================= */
+
+const COMMUNITY_PHOTOS = [
+  {
+    id: "worlds",
+    src: "/images/barber/worlds.png",
+    alt: "A client holding their freshly cut ponytail after a World's Greatest Shave cut",
+    eyebrow: "Pop-up",
+    caption: "World's Greatest Shave",
+  },
+  {
+    id: "awards",
+    src: "/images/barber/awards.png",
+    alt: "2024 Small Business Awards certificate for Best Beauty & Hairdressing, presented to Always Will Be Coffee & Barber",
+    eyebrow: "2024 Award",
+    caption: "Best Beauty & Hairdressing",
+  },
+];
+
+/* =========================================================
    CAREER JOURNEY
 ========================================================= */
 
@@ -176,6 +199,17 @@ function AboutStory() {
         Following the shop&apos;s closure in 2026, I decided
         to take the next step in my journey and operate
         independently under SNBLENDZ.
+
+      </p>
+
+      <p>
+
+        Beyond the chair, I&apos;ve run educational workshop
+        training for aspiring barbers, sharing the techniques
+        and habits that shaped my own craft. I&apos;ve also
+        taken my clippers to pop-up events, including
+        cutting for World&apos;s Greatest Shave in support
+        of the cause.
 
       </p>
 
@@ -354,6 +388,149 @@ function CareerJourney() {
         })}
 
       </ol>
+
+    </div>
+  );
+}
+
+/* =========================================================
+   BEYOND THE CHAIR
+
+   Desktop: Copy and highlights on the left, a pair of
+            equal framed photos on the right, top aligned.
+   Mobile: Copy and highlights first, then the photo pair
+           side by side.
+========================================================= */
+
+const highlights = [
+  {
+    id: "workshops",
+    label: "Education",
+    title: "Workshop training.",
+    description:
+      "I've run educational workshops for aspiring barbers, passing on the fundamentals, techniques and standards behind a clean cut.",
+  },
+  {
+    id: "community",
+    label: "Community",
+    title: "Pop-ups & World's Greatest Shave.",
+    description:
+      "I've brought the chair to pop-up events, including cutting for World's Greatest Shave in support of the cause, and I'm proud of the recognition the work has earned along the way.",
+  },
+];
+
+function CommunityPhoto({ photo, className = "" }) {
+  return (
+    <figure className={`group m-0 min-w-0 ${className}`}>
+
+      {/* PRINT FRAME */}
+
+      <div className="rounded-[5px] border border-white/[0.08] bg-[#111111] p-1.5 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] transition-colors duration-500 group-hover:border-white/[0.18] motion-reduce:transition-none lg:p-2">
+
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[3px] bg-[#151515]">
+
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            sizes="(max-width: 1023px) 45vw, 22vw"
+            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+          />
+
+        </div>
+
+      </div>
+
+      {/* CAPTION */}
+
+      <figcaption className="mt-3 pl-0.5">
+
+        <p className="truncate text-[9px] font-semibold uppercase tracking-[0.22em] text-[#777777]">
+
+          {photo.eyebrow}
+
+        </p>
+
+        <p className="mt-1 text-[12px] font-medium leading-snug tracking-[-0.01em] text-[#cccccc] lg:text-[13px]">
+
+          {photo.caption}
+
+        </p>
+
+      </figcaption>
+
+    </figure>
+  );
+}
+
+function BeyondTheChair() {
+  return (
+    <div className="mt-14 lg:mt-20 xl:mt-24">
+
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-16 xl:gap-24">
+
+        {/* COPY + HIGHLIGHTS */}
+
+        <div className="min-w-0">
+
+          <SectionLabel>
+            Beyond the Chair
+          </SectionLabel>
+
+          <h3 className="mt-4 text-[clamp(27px,7vw,36px)] font-semibold leading-[1.05] tracking-[-0.05em] text-[#eeeeee] lg:mt-5 lg:text-[clamp(32px,3.2vw,50px)]">
+
+            Giving back to the craft.
+
+          </h3>
+
+          <ul className="m-0 mt-7 list-none p-0 lg:mt-9">
+
+            {highlights.map((item) => (
+              <li
+                key={item.id}
+                className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-4 border-t border-white/[0.12] py-5 last:border-b min-[390px]:grid-cols-[100px_minmax(0,1fr)] lg:grid-cols-[120px_minmax(0,1fr)] lg:gap-x-6 lg:py-6"
+              >
+
+                <p className="pt-[5px] text-[10px] font-semibold uppercase tracking-[0.22em] text-[#999999]">
+
+                  {item.label}
+
+                </p>
+
+                <div className="min-w-0">
+
+                  <h4 className="text-[17px] font-medium leading-[1.3] tracking-[-0.025em] text-[#eeeeee] lg:text-[19px]">
+
+                    {item.title}
+
+                  </h4>
+
+                  <p className="mt-2 max-w-[460px] text-[13.5px] leading-[1.75] text-[#a5a5a5] lg:text-[13.5px] lg:leading-[1.8]">
+
+                    {item.description}
+
+                  </p>
+
+                </div>
+
+              </li>
+            ))}
+
+          </ul>
+
+        </div>
+
+        {/* PHOTO PAIR — same size, tops and captions aligned */}
+
+        <div className="grid w-full grid-cols-2 items-start gap-4 sm:max-w-[520px] lg:ml-auto lg:max-w-[520px] lg:gap-6">
+
+          <CommunityPhoto photo={COMMUNITY_PHOTOS[0]} />
+
+          <CommunityPhoto photo={COMMUNITY_PHOTOS[1]} />
+
+        </div>
+
+      </div>
 
     </div>
   );
@@ -604,6 +781,12 @@ export default function About() {
         ================================================== */}
 
         <CareerJourney />
+
+        {/* =================================================
+            BEYOND THE CHAIR
+        ================================================== */}
+
+        <BeyondTheChair />
 
       </div>
 
