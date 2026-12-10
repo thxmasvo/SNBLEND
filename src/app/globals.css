@@ -1,60 +1,119 @@
+
 @import "tailwindcss";
 
-/* SMOOTH SCROLL */
-html {
-  scroll-behavior: smooth;
+/* =========================================================
+   SNBLENDZ - GLOBAL THEME
+========================================================= */
+
+:root {
+  --background: #080808;
+  --foreground: #f5f5f5;
+  --charcoal: #151515;
+  --silver: #999999;
+  --navbar-height: 72px;
 }
 
-/* BASE */
-body {
-  margin: 0;
-  background: #080808;
-  color: white;
-  overflow-x: hidden;
+/* =========================================================
+   BASE STYLES
+========================================================= */
 
-  /* Better font rendering */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--background);
+  }
 
-  /* Prevent tiny scaling issues */
-  text-rendering: optimizeLegibility;
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* GLOBAL BOX SIZING */
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* MEDIA DEFAULTS */
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* FORM ELEMENTS */
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  /* LINKS */
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* MOBILE TAP HIGHLIGHT */
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* KEYBOARD ACCESSIBILITY */
+
+  :focus-visible {
+    outline: 1px solid rgba(255, 255, 255, 0.7);
+    outline-offset: 4px;
+  }
 }
 
-/* GLOBAL BOX SIZING */
-* {
-  box-sizing: border-box;
+/* =========================================================
+   NAVIGATION SCROLL OFFSET
+
+   Prevents section headings from being hidden behind
+   the fixed navigation bar.
+========================================================= */
+
+#home,
+#about,
+#services,
+#service-menu,
+#gallery,
+#location,
+#footer {
+  scroll-margin-top: var(--navbar-height);
 }
 
-/* BETTER MEDIA DEFAULTS */
-img,
-picture,
-video,
-canvas,
-svg {
-  display: block;
-  max-width: 100%;
+@media (min-width: 1024px) {
+  :root {
+    --navbar-height: 80px;
+  }
 }
 
-/* FORM ELEMENTS */
-input,
-button,
-textarea,
-select {
-  font: inherit;
-}
+/* =========================================================
+   LOGO FADE ANIMATION
+========================================================= */
 
-/* LINKS */
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-/* REMOVE BLUE TAP HIGHLIGHT */
-* {
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* LOGO FADE ANIMATION */
 @keyframes logoFade {
   0% {
     opacity: 0;
@@ -68,19 +127,32 @@ a {
 }
 
 .animate-logoFade {
-  animation: logoFade 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: logoFade 1.6s cubic-bezier(
+    0.22,
+    1,
+    0.36,
+    1
+  ) forwards;
+
   will-change: transform, opacity;
 }
 
-/* OPTIONAL PREMIUM SELECTION */
+/* =========================================================
+   TEXT SELECTION
+========================================================= */
+
 ::selection {
-  background: white;
-  color: black;
+  background: #eeeeee;
+  color: #080808;
 }
 
-/* SCROLLBAR */
+/* =========================================================
+   PREMIUM DESKTOP SCROLLBAR
+========================================================= */
+
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -88,9 +160,27 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: #333333;
+  border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: #555555;
+}
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-logoFade {
+    animation: none;
+    opacity: 0.04;
+    transform: none;
+    will-change: auto;
+  }
 }

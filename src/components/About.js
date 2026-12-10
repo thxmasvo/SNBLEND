@@ -1,353 +1,638 @@
-
-"use client";
-
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+
+/* =========================================================
+   SNBLENDZ — ABOUT SEBASTIAN
+========================================================= */
+
+const PORTRAIT_IMAGE = "/images/barber/about.png";
+
+const INSTAGRAM_URL = "https://www.instagram.com/snblendz/";
+
+/* =========================================================
+   CAREER JOURNEY
+========================================================= */
+
+const journey = [
+  {
+    id: "beginning",
+    year: "2019",
+    title: "Humble beginnings.",
+    description:
+      "I started cutting hair in my backyard, turning a hobby into a passion.",
+  },
+  {
+    id: "industry",
+    year: "Forest Lake",
+    title: "Entering the industry.",
+    description:
+      "I was offered an opportunity at Always Will Be Barber, where I developed my professional craft.",
+  },
+  {
+    id: "head-barber",
+    year: "Head Barber",
+    title: "Building a reputation.",
+    description:
+      "I built a loyal clientele and helped lead the shop to nominations for Brisbane's best barbershop.",
+  },
+  {
+    id: "independent",
+    year: "2026",
+    title: "A new chapter.",
+    description:
+      "Following the shop's closure, I began operating independently under SNBLENDZ.",
+  },
+];
+
+/* =========================================================
+   SECTION LABEL
+========================================================= */
+
+function SectionLabel({ children }) {
+  return (
+    <div className="flex items-center gap-3 lg:gap-4">
+
+      <span className="h-px w-6 shrink-0 bg-white/45 lg:w-10" />
+
+      <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#bbbbbb] lg:text-[11px] lg:tracking-[0.30em]">
+        {children}
+      </p>
+
+    </div>
+  );
+}
+
+/* =========================================================
+   SEBASTIAN'S PORTRAIT
+========================================================= */
+
+function BarberPortrait() {
+  return (
+    <figure className="relative min-w-0">
+
+      {/* PORTRAIT */}
+
+      <div className="relative isolate aspect-[4/4.5] w-full overflow-hidden rounded-[5px] bg-[#151515] sm:aspect-[4/4] lg:aspect-[4/5] xl:max-h-[660px]">
+
+        <Image
+          src={PORTRAIT_IMAGE}
+          alt="Sebastian Nguyen, barber and founder of SNBLENDZ"
+          fill
+          sizes="(max-width: 1023px) 90vw, (max-width: 1600px) 40vw, 600px"
+          className="object-cover object-center"
+        />
+
+        {/* CINEMATIC IMAGE GRADIENT */}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: `
+              linear-gradient(
+                180deg,
+                rgba(0,0,0,0.05) 0%,
+                transparent 35%,
+                transparent 55%,
+                rgba(0,0,0,0.35) 78%,
+                rgba(0,0,0,0.85) 100%
+              )
+            `,
+          }}
+        />
+
+        {/* PORTRAIT CAPTION */}
+
+        <div className="absolute inset-x-5 bottom-6 lg:inset-x-8 lg:bottom-8">
+
+          <p className="text-[25px] font-medium leading-none tracking-[-0.045em] text-white lg:text-[36px] xl:text-[42px]">
+
+            Sebastian Nguyen
+
+          </p>
+
+          <p className="mt-3 text-[9px] font-medium uppercase tracking-[0.20em] text-white/65 lg:text-[10px]">
+
+            Founder &amp; Barber
+
+          </p>
+
+        </div>
+
+      </div>
+
+      {/* MINIMAL DESKTOP PHOTO CAPTION */}
+
+      <figcaption className="mt-4 hidden items-center justify-between gap-4 lg:flex">
+
+        <span className="text-[9px] font-medium uppercase tracking-[0.20em] text-[#888888]">
+
+          SNBLENDZ — Behind the Blends
+
+        </span>
+
+        <span className="text-[9px] font-medium uppercase tracking-[0.18em] text-[#888888]">
+
+          Brisbane, Australia
+
+        </span>
+
+      </figcaption>
+
+    </figure>
+  );
+}
+
+/* =========================================================
+   FIRST-PERSON STORY
+========================================================= */
+
+function AboutStory() {
+  return (
+    <div className="space-y-4 text-[14px] font-normal leading-[1.85] text-[#b5b5b5] lg:space-y-5 lg:text-[15px] xl:text-[16px]">
+
+      <p>
+
+        I started cutting hair in 2019 as a hobby in my
+        backyard. What began as something I enjoyed doing
+        quickly became a passion and a craft I wanted to
+        pursue seriously.
+
+      </p>
+
+      <p>
+
+        I was offered an opportunity at the former Always
+        Will Be Barber in Forest Lake, where I developed
+        my skills and eventually worked my way up to
+        Head Barber. During my time there, I built a loyal
+        clientele and helped lead the shop to nominations
+        for Brisbane&apos;s best barbershop.
+
+      </p>
+
+      <p>
+
+        Following the shop&apos;s closure in 2026, I decided
+        to take the next step in my journey and operate
+        independently under SNBLENDZ.
+
+      </p>
+
+      <p>
+
+        Today, I work from my private studio in Inala,
+        Brisbane, offering a personalised, one-on-one
+        experience built around quality, consistency
+        and attention to detail.
+
+      </p>
+
+      <p className="font-medium text-[#eeeeee]">
+
+        From the backyard to where I am today, my passion
+        for barbering has never changed. I take pride
+        in every cut and continue to push myself to
+        become better at what I do.
+
+      </p>
+
+    </div>
+  );
+}
+
+/* =========================================================
+   CAREER TIMELINE
+
+   Desktop: Four-column editorial timeline (unchanged).
+   Mobile: Single-column vertical timeline with a
+           continuous line, points, stage label,
+           title and description.
+========================================================= */
+
+function CareerJourney() {
+  return (
+    <div className="mt-12 lg:mt-16 xl:mt-20">
+
+      {/* JOURNEY HEADING */}
+
+      <div className="flex items-end justify-between gap-6">
+
+        <div>
+
+          <SectionLabel>
+            The Journey
+          </SectionLabel>
+
+          <h3 className="mt-4 text-[clamp(27px,7vw,36px)] font-semibold leading-[1.05] tracking-[-0.05em] text-[#eeeeee] lg:mt-5 lg:text-[clamp(32px,3.2vw,50px)]">
+
+            Built from the ground up.
+
+          </h3>
+
+          {/* MOBILE DATE RANGE */}
+
+          <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.20em] text-[#888888] lg:hidden">
+
+            2019 — Present
+
+          </p>
+
+        </div>
+
+        <p className="hidden shrink-0 text-[10px] font-medium uppercase tracking-[0.20em] text-[#999999] lg:block">
+
+          2019 — Present
+
+        </p>
+
+      </div>
+
+      {/* RESPONSIVE TIMELINE */}
+
+      <ol className="relative m-0 mt-8 grid list-none grid-cols-1 p-0 lg:mt-9 lg:grid-cols-4 lg:gap-8 xl:gap-12">
+
+        {/* DESKTOP CONTINUOUS LINE */}
+
+        <li
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-[5px] hidden h-px lg:block"
+          style={{
+            background: `
+              linear-gradient(
+                90deg,
+                rgba(255,255,255,0.40),
+                rgba(255,255,255,0.15) 75%,
+                rgba(255,255,255,0.05)
+              )
+            `,
+          }}
+        />
+
+        {journey.map((item, index) => {
+          const isCurrent = index === journey.length - 1;
+
+          return (
+            <li
+              key={item.id}
+              className="relative min-w-0 pb-9 pl-9 last:pb-0 lg:pb-0 lg:pl-0"
+            >
+
+              {/* MOBILE VERTICAL LINE (connects to next point) */}
+
+              {!isCurrent && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-[-8px] left-[5px] top-[8px] w-px lg:hidden"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(255,255,255,0.32), rgba(255,255,255,0.12))",
+                  }}
+                />
+              )}
+
+              {/* TIMELINE POINT
+
+                  Mobile: pinned to the vertical line.
+                  Desktop: sits on the horizontal line. */}
+
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-[2px] z-10 block h-[11px] w-[11px] rounded-full border lg:relative lg:left-auto lg:top-auto"
+                style={{
+                  backgroundColor: isCurrent
+                    ? "#eeeeee"
+                    : "#080808",
+
+                  borderColor: isCurrent
+                    ? "#eeeeee"
+                    : "#888888",
+
+                  boxShadow: isCurrent
+                    ? "0 0 20px rgba(255,255,255,0.25)"
+                    : "none",
+                }}
+              />
+
+              {/* YEAR / CAREER STAGE
+
+                  Mobile: small uppercase label so years
+                  and stage names read consistently.
+                  Desktop: large light display text. */}
+
+              <p
+                className="text-[10px] font-semibold uppercase leading-[15px] tracking-[0.22em] lg:mt-6 lg:text-[clamp(23px,2.25vw,36px)] lg:font-light lg:normal-case lg:leading-tight lg:tracking-[-0.045em]"
+                style={{
+                  color: isCurrent
+                    ? "#eeeeee"
+                    : "#aaaaaa",
+                }}
+              >
+
+                {item.year}
+
+              </p>
+
+              {/* CAREER TITLE */}
+
+              <h4 className="mt-2 text-[19px] font-medium leading-[1.3] tracking-[-0.025em] text-[#eeeeee] lg:mt-4 lg:text-[17px] lg:leading-[1.45] lg:tracking-normal xl:text-[19px]">
+
+                {item.title}
+
+              </h4>
+
+              {/* DESCRIPTION */}
+
+              <p className="mt-2 max-w-[440px] text-[13.5px] leading-[1.75] text-[#a5a5a5] lg:mt-3 lg:max-w-[280px] lg:text-[13px] lg:leading-[1.85]">
+
+                {item.description}
+
+              </p>
+
+            </li>
+          );
+        })}
+
+      </ol>
+
+    </div>
+  );
+}
+
+/* =========================================================
+   MAIN ABOUT SECTION
+========================================================= */
 
 export default function About() {
   return (
-    <section className="relative overflow-hidden bg-[#080808] text-white">
-      {/* BACKGROUND GRADIENT */}
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="relative isolate w-full overflow-hidden bg-[#080808] text-white scroll-mt-20"
+    >
+
+      {/* =====================================================
+          MOBILE BACKGROUND
+
+          Soft charcoal gradient, consistent with
+          Services and Location.
+      ====================================================== */}
+
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 -z-10 lg:hidden"
         style={{
           background: `
-            radial-gradient(
-              ellipse 85% 65% at 85% 38%,
-              rgba(85,85,85,0.16) 0%,
-              rgba(35,35,35,0.09) 48%,
-              transparent 80%
-            ),
             linear-gradient(
               180deg,
               #080808 0%,
-              #131313 42%,
-              #101010 75%,
+              transparent 12%,
+              transparent 82%,
               #080808 100%
+            ),
+
+            radial-gradient(
+              ellipse 115% 40% at 100% 12%,
+              #232323 0%,
+              #151515 32%,
+              #0c0c0c 65%,
+              #080808 90%
             )
           `,
         }}
       />
 
-      {/* TOP TRANSITION */}
+      {/* =====================================================
+          DESKTOP BACKGROUND
+
+          Signature cinematic diagonal lighting.
+      ====================================================== */}
+
       <div
         aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute inset-x-0 top-0
-          h-24
-          bg-gradient-to-b
-          from-[#080808]
-          to-transparent
-        "
+        className="pointer-events-none absolute inset-0 -z-10 hidden lg:block"
+        style={{
+          background: `
+            linear-gradient(
+              180deg,
+              #080808 0%,
+              transparent 13%,
+              transparent 82%,
+              #080808 100%
+            ),
+
+            radial-gradient(
+              ellipse 65% 65% at 90% 15%,
+              rgba(115,115,115,0.18) 0%,
+              rgba(55,55,55,0.07) 45%,
+              transparent 85%
+            ),
+
+            linear-gradient(
+              135deg,
+              transparent 25%,
+              rgba(65,65,65,0.035) 45%,
+              rgba(100,100,100,0.065) 57%,
+              transparent 78%
+            ),
+
+            #080808
+          `,
+        }}
       />
 
-      <div
-        className="
-          relative z-10
-          mx-auto
-          max-w-[1440px]
-          px-6
-          py-20
-          sm:px-10
-          lg:px-20
-          lg:py-28
-          xl:px-28
-        "
-      >
-        <div
-          className="
-            grid grid-cols-1
-            items-center
-            gap-10
-            lg:grid-cols-2
-            lg:gap-20
-          "
-        >
-          {/* =====================================================
-              LEFT — INTRODUCTION + PHOTOGRAPH
-          ====================================================== */}
-          <div>
-            {/* SECTION LABEL */}
-            <div className="flex items-center gap-4">
-              <span className="h-px w-9 bg-white/45" />
+      {/* =====================================================
+          MAIN CONTENT
+      ====================================================== */}
 
-              <p
-                className="
-                  text-[10px]
-                  font-medium
-                  uppercase
-                  tracking-[0.28em]
-                  text-white/55
-                "
-              >
-                About the barber
-              </p>
-            </div>
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-10 pt-10 min-[390px]:px-6 sm:px-8 sm:pt-14 lg:px-[clamp(48px,6vw,100px)] lg:pb-10 lg:pt-16 xl:pt-20">
 
-            {/* HEADING */}
+        {/* =================================================
+            SECTION LABEL
+        ================================================== */}
+
+        <div className="flex items-center justify-between gap-4">
+
+          <SectionLabel>
+            Behind the Blends
+          </SectionLabel>
+
+          <p className="hidden text-[10px] font-medium uppercase tracking-[0.24em] text-[#999999] lg:block">
+
+            Cutting Since 2019 — Brisbane
+
+          </p>
+
+        </div>
+
+        {/* =================================================
+            RESPONSIVE EDITORIAL LAYOUT
+        ================================================== */}
+
+        <div className="mt-6 grid grid-cols-1 gap-y-6 lg:mt-9 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-x-12 lg:gap-y-7 xl:gap-x-20">
+
+          {/* =============================================
+              MAIN HEADING
+
+              Single shared heading for accessibility.
+          ============================================== */}
+
+          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+
             <h2
-              className="
-                mt-7
-                text-[clamp(44px,10.8vw,60px)]
-                font-semibold
-                leading-[0.98]
-                tracking-[-0.055em]
-                lg:text-[clamp(56px,5vw,85px)]
-              "
+              id="about-heading"
+              className="text-[clamp(32px,9.2vw,56px)] font-semibold leading-[1.02] tracking-[-0.06em] lg:text-[clamp(43px,4.15vw,72px)] lg:tracking-[-0.065em]"
             >
-              It started
-              <br />
-              in my
-              <br />
-              <span className="text-white/45">
-                backyard.
+
+              <span
+                className="block"
+                style={{ color: "#f5f5f5" }}
+              >
+
+                Humble beginnings.
+
               </span>
+
+              <span
+                className="block"
+                style={{
+                  color: "#999999",
+                  background:
+                    "linear-gradient(180deg, #b5b5b5 0%, #888888 100%)",
+                  WebkitBackgroundClip: "text",
+                  backgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+
+                Higher standards.
+
+              </span>
+
             </h2>
 
-            {/* PHOTOGRAPH */}
-            <div
-              className="
-                relative
-                mt-9
-                h-[220px]
-                w-full
-                overflow-hidden
-                bg-[#181818]
-                sm:h-[300px]
-                lg:mt-12
-                lg:h-[500px]
-              "
-            >
-              <Image
-                src="/images/barber/CuttingClient.png"
-                alt="Sebastian Nguyen cutting hair"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="
-                  object-cover
-                  object-center
-                  transition-transform
-                  duration-700
-                  hover:scale-[1.025]
-                "
-              />
-
-              {/* CINEMATIC PHOTO GRADIENT */}
-              <div
-                aria-hidden="true"
-                className="
-                  absolute inset-0
-                  bg-gradient-to-t
-                  from-black/80
-                  via-black/10
-                  to-black/15
-                "
-              />
-
-              {/* PHOTO CAPTION */}
-              <div className="absolute bottom-5 left-5 right-5">
-                <p
-                  className="
-                    text-[9px]
-                    font-medium
-                    uppercase
-                    tracking-[0.25em]
-                    text-white/65
-                  "
-                >
-                  The person behind SNBLENDZ
-                </p>
-
-                <p
-                  className="
-                    mt-2
-                    text-[20px]
-                    font-medium
-                    tracking-[-0.035em]
-                    text-white
-                    lg:text-[24px]
-                  "
-                >
-                  Sebastian Nguyen
-                </p>
-              </div>
-            </div>
           </div>
 
-          {/* =====================================================
-              RIGHT — SEBASTIAN'S STORY
-          ====================================================== */}
-          <div className="lg:pt-16">
-            {/* SMALL HEADER */}
-            <div className="flex items-center gap-3">
-              <span className="h-px w-7 bg-white/40" />
+          {/* =============================================
+              PORTRAIT
 
-              <p
-                className="
-                  text-[10px]
-                  font-medium
-                  uppercase
-                  tracking-[0.25em]
-                  text-white/45
-                "
-              >
-                My story
-              </p>
-            </div>
+              Mobile: Below heading.
+              Desktop: Right side.
+          ============================================== */}
 
-            {/* PERSONAL INTRO */}
-            <h3
-              className="
-                mt-6
-                max-w-[560px]
-                text-[28px]
-                font-medium
-                leading-[1.18]
-                tracking-[-0.04em]
-                text-white
-                sm:text-[34px]
-                lg:text-[clamp(30px,2.7vw,44px)]
-              "
-            >
-              I'm Sebastian.
-              <span className="block text-white/50">
-                Here's how it all began.
-              </span>
+          <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+
+            <BarberPortrait />
+
+          </div>
+
+          {/* =============================================
+              PERSONAL STORY
+          ============================================== */}
+
+          <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+
+            {/* PERSONAL INTRODUCTION */}
+
+            <h3 className="text-[25px] font-medium leading-tight tracking-[-0.045em] text-[#eeeeee] lg:text-[30px] xl:text-[34px]">
+
+              I&apos;m Sebastian.
+
             </h3>
 
-            {/* STORY */}
-            <div
-              className="
-                mt-7
-                max-w-[570px]
-                space-y-5
-                text-[14px]
-                font-light
-                leading-[1.9]
-                text-white/65
-                sm:text-[15px]
-                lg:mt-9
-                lg:text-[16px]
-              "
-            >
-              <p>
-                I started cutting hair when I was 15, practising in
-                my backyard with a pair of clippers and a genuine
-                passion for the craft. What started as something
-                I enjoyed quickly became something I wanted to
-                pursue professionally.
-              </p>
+            {/* ABOUT TEXT */}
 
-              <p>
-                I went on to work at a barbershop in Forest Lake,
-                then known as Always Will Be Barber. During my
-                time there, I became a certified barber and
-                eventually worked my way up to head barber.
-                I was also proud to be part of the team during
-                a period when the shop received nominations for
-                Best Barbershop in Brisbane.
-              </p>
+            <div className="mt-4 max-w-[650px] lg:mt-5">
 
-              <p>
-                Today, I work independently from my home studio,
-                continuing to build SNBLENDZ around the same
-                passion that started it all. For me, it's about
-                taking pride in every cut, paying attention to
-                the smallest details and making sure everyone
-                leaves my chair feeling their best.
-              </p>
+              <AboutStory />
+
             </div>
 
-            {/* SUBTLE DIVIDER */}
-            <div className="mt-9 h-px w-full bg-white/15" />
+            {/* =========================================
+                PERSONAL SIGN-OFF
+            ========================================== */}
 
-            {/* STORY FOOTER */}
-            <div
-              className="
-                mt-6
-                flex flex-wrap
-                items-center
-                justify-between
-                gap-5
-              "
-            >
-              <div>
-                <p
-                  className="
-                    text-[10px]
-                    font-medium
-                    uppercase
-                    tracking-[0.24em]
-                    text-white/75
-                  "
-                >
-                  Sebastian Nguyen
-                </p>
+            <div className="mt-6 border-t border-white/[0.14] pt-5 lg:mt-8 lg:pt-6">
 
-                <p
-                  className="
-                    mt-2
-                    text-[11px]
-                    font-light
-                    tracking-[0.04em]
-                    text-white/40
-                  "
+              <div className="flex flex-wrap items-center justify-between gap-4">
+
+                <div>
+
+                  <p className="text-[17px] font-medium tracking-[-0.025em] text-[#eeeeee] lg:text-[20px]">
+
+                    Sebastian Nguyen
+
+                  </p>
+
+                  <p className="mt-1.5 text-[9px] font-medium uppercase tracking-[0.16em] text-[#999999] lg:text-[10px]">
+
+                    SNBLENDZ
+
+                  </p>
+
+                </div>
+
+                {/* INSTAGRAM LINK */}
+
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex min-h-[44px] items-center gap-2 text-[10px] font-medium uppercase tracking-[0.14em] text-[#bbbbbb] outline-none transition-colors duration-300 hover:text-white focus-visible:ring-1 focus-visible:ring-white"
                 >
-                  Founder & Barber — SNBLENDZ
-                </p>
+
+                  Instagram
+
+                  <ArrowUpRight
+                    size={15}
+                    strokeWidth={1.5}
+                    className="shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  />
+
+                </a>
+
               </div>
 
-              <a
-                href="#book"
-                className="
-                  group
-                  inline-flex
-                  items-center
-                  gap-4
-                  border-b border-white/35
-                  pb-2
-                  text-[10px]
-                  font-semibold
-                  uppercase
-                  tracking-[0.19em]
-                  text-white
-                  transition-colors
-                  duration-300
-                  hover:border-white
-                "
-              >
-                Book with me
-
-                <span
-                  className="
-                    text-[18px]
-                    font-normal
-                    transition-transform
-                    duration-300
-                    group-hover:translate-x-1
-                  "
-                >
-                  ↗
-                </span>
-              </a>
             </div>
+
           </div>
+
         </div>
+
+        {/* =================================================
+            CAREER JOURNEY
+        ================================================== */}
+
+        <CareerJourney />
+
       </div>
 
-      {/* BOTTOM TRANSITION */}
+      {/* =====================================================
+          SEAMLESS TOP TRANSITION
+      ====================================================== */}
+
       <div
         aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute inset-x-0 bottom-0
-          h-24
-          bg-gradient-to-t
-          from-[#080808]
-          to-transparent
-        "
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-12 lg:h-20"
+        style={{
+          background:
+            "linear-gradient(to bottom, #080808, transparent)",
+        }}
       />
+
+      {/* =====================================================
+          SEAMLESS TRANSITION INTO SERVICES
+      ====================================================== */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-16 lg:h-28"
+        style={{
+          background:
+            "linear-gradient(to top, #080808, transparent)",
+        }}
+      />
+
     </section>
   );
 }
